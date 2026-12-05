@@ -10,7 +10,7 @@ Contributions welcome (issues and PRs).
 start-branch → investigate → implement → review → fix-ci → commit → open-pr → release
 ```
 
-Also: `unit-test`, `annotate`, `pr-description`.
+Also: `unit-test`, `annotate`, `pr-description`, and `verification-before-completion` (verify before claiming work is done).
 
 ## Layout
 

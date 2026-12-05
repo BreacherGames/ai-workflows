@@ -77,4 +77,6 @@ When the task matches a workflow, invoke the matching skill by name:
 | Tests only | `unit-test` | `commit` |
 | Docs on APIs | `annotate` | `commit` |
 
+Before claiming work is complete, fixed, or passing, follow `verification-before-completion`: run fresh verification and cite the output. Do not claim success from an earlier run or from an agent's report alone.
+
 Do **not** invent a parallel process. Chain skills when the user asks, for example commit then open-pr.

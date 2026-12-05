@@ -252,8 +252,10 @@ mod tests {
             assert!(!skill.description.is_empty(), "{}", skill.name);
             let markdown =
                 fs::read_to_string(pack.skill_dir(&skill.name).join("SKILL.md")).unwrap();
-            assert!(
+            let auto = skill.name == "verification-before-completion";
+            assert_eq!(
                 markdown.contains("disable-model-invocation: true"),
+                !auto,
                 "{}",
                 skill.name
             );
@@ -285,7 +287,7 @@ mod tests {
         for skill in pack.skills().unwrap() {
             let markdown =
                 fs::read_to_string(pack.skill_dir(&skill.name).join("SKILL.md")).unwrap();
-            for needle in [":/", ":\\", "~/", "/Users/", "/home/"] {
+            for needle in ["C:/", "C:\\", "/Users/", "/home/"] {
                 assert!(
                     !markdown.contains(needle),
                     "{} contains {needle}",

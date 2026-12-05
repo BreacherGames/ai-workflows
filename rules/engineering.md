@@ -1,6 +1,6 @@
 # Engineering standards
 
-Always-on rules for any assistant in a project using this pack.
+Always-on rules for any assistant using this pack.
 
 ## Mindset
 
@@ -62,7 +62,7 @@ Do **not** invent a `dev` integration branch. Do **not** invent prefixes outside
 
 ## Daily loop
 
-When the task matches a workflow, invoke the matching Cursor skill or read `skills/<name>/SKILL.md`:
+When the task matches a workflow, invoke the matching skill by name:
 
 | Phase | Skill | Default next |
 | ----- | ----- | ------------ |

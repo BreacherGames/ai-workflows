@@ -1,13 +1,18 @@
 [package]
 name = "aiw"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
+rust-version = "1.85"
 description = "Team-wide AI workflows for daily development"
 license = "LicenseRef-AI-Workflows"
 repository = "https://github.com/BreacherGames/ai-workflows"
 readme = "README.md"
-keywords = ["ai", "workflows", "cursor", "cli"]
+keywords = ["ai", "workflows", "agent-skills", "cli"]
 categories = ["command-line-utilities", "development-tools"]
+
+[lib]
+name = "aiw"
+path = "src/lib.rs"
 
 [[bin]]
 name = "aiw"
@@ -17,4 +22,4 @@ path = "src/main.rs"
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 dirs = "6"
-include_dir = "0.7"
+toml_edit = "0.25"

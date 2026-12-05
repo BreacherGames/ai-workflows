@@ -1,20 +1,26 @@
-use crate::cli::{AddArgs, FindArgs};
 use anyhow::{Context, Result, bail};
 use std::process::Command;
 
-pub fn add(args: AddArgs) -> Result<()> {
-    validate_source(&args.source)?;
-    match args.skill.as_deref() {
-        Some(skill) => run_skills(&["add", &args.source, "--skill", skill]),
-        None => run_skills(&["add", &args.source]),
-    }
+pub fn add(source: &str, skill: Option<&str>) -> Result<()> {
+    validate_source(source)?;
+    run_skills(&add_args(source, skill))
 }
 
-pub fn find(args: FindArgs) -> Result<()> {
-    match args.query.as_deref() {
+pub fn find(query: Option<&str>) -> Result<()> {
+    match query {
         Some(query) => run_skills(&["find", query]),
         None => run_skills(&["find"]),
     }
+}
+
+/// Always `-g`: skills.sh defaults to the current project, and general skills
+/// must never land in a product repo.
+fn add_args<'a>(source: &'a str, skill: Option<&'a str>) -> Vec<&'a str> {
+    let mut command = vec!["add", source, "-g"];
+    if let Some(skill) = skill {
+        command.extend(["--skill", skill]);
+    }
+    command
 }
 
 fn validate_source(source: &str) -> Result<()> {
@@ -76,5 +82,13 @@ mod tests {
     fn validate_source_rejects_bare_name() {
         assert!(validate_source("tdd").is_err());
         assert!(validate_source("").is_err());
+    }
+
+    #[test]
+    fn add_always_installs_at_user_level() {
+        assert_eq!(
+            add_args("owner/repo", Some("tdd")),
+            ["add", "owner/repo", "-g", "--skill", "tdd"]
+        );
     }
 }
